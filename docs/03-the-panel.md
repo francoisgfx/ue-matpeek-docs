@@ -98,6 +98,6 @@ The bottom of the panel tells you what MatPeek is doing.
 | **Note** | Shown only when the result needs an explanation. For example, the chosen sampling mode could not be used and another one ran instead. Or the surface is a landscape. |
 | **Sampling mode** | The drop-down that chooses how MatPeek finds the material. Keep **Auto**, the default. Your choice is kept until you close the editor. |
 
-![Status section with the Note line visible, explaining that CPU Raycast was replaced by a Component Trace](images/panel-status-note.png)
+![Bottom of the panel: the Status line says Active, click to lock, the Method line says Auto (Hit Proxy), and the sampling mode drop-down is set to Auto](images/panel-status-note.png)
 
 Next: [Right-click actions](04-right-click-actions.md).

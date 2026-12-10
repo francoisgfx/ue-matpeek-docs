@@ -34,7 +34,7 @@ public.
 | 5 | `quickstart-mesh-editor.png` | Quick start | Static Mesh editor, MatPeek button pressed, tooltip next to the cursor. | Any multi-material static mesh. |
 | 6 | `panel-overview.png` | The MatPeek panel | The whole panel, every section filled: mesh, parent Blueprint, material hierarchy, a decal, textures (Override and Inherited), status. Panel only, tall crop. | Blueprint actor with a mesh under a decal (decal area), World Trace or Auto so the decal is listed. |
 | 7 | `panel-material-hierarchy.png` | The MatPeek panel | Material Hierarchy section only: Hit with `Element N (Slot)`, one or more Parent, Master. | Mesh using MI → MI → M chain. |
-| 8 | `panel-status-note.png` | The MatPeek panel | Status section with the Note line visible, e.g. CPU Raycast on a static mesh: Method `Component Trace (static mesh)` and its note. | StaticMesh, Sampling mode = CPU Raycast. |
+| 8 | `panel-status-note.png` | The MatPeek panel | Status section: Status, Method and the sampling mode drop-down. | StaticMesh, Sampling mode = CPU Raycast. |
 | 9 | `shortcuts-editor-preferences.png` | Keyboard shortcuts | Editor Preferences → Keyboard Shortcuts filtered on "MatPeek": Sync Material (Ctrl/Cmd+Shift+M) and Toggle Lock. | Any project. |
 | 10 | `menu-material-entry.png` | Right-click actions | Right-click menu on the hit material: Open, Find in Content Browser, Copy Asset Path, Collection ▸, Sequencer ▸. | Locked pick on a StaticMesh, with a Level Sequence open so Sequencer is enabled. |
 | 11 | `menu-collection-submenu.png` | Right-click actions | Collection submenu open: New Collection..., a few collections, one with `✓` greyed out. | Create two collections first, add the asset to one. |

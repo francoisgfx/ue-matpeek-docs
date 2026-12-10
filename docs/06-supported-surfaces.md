@@ -20,7 +20,7 @@ nav_order: 7
 | **Decals** | listed | listed | — | Listed in their [own section](#decals), not picked as a surface. |
 | **Translucent without collision** | — | — | — | Not detected. |
 
-![Hovering a skeletal mesh character, the panel shows the slot of the hovered body part](images/surfaces-skeletal-mesh.png)
+![Skeletal Mesh editor: hovering the character shows the slot and material of the body part under the cursor](images/surfaces-skeletal-mesh.png)
 
 ## Decals
 
