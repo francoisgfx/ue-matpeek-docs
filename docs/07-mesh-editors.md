@@ -7,8 +7,6 @@ nav_order: 8
 
 In the **Static Mesh** and **Skeletal Mesh** asset editors, MatPeek adds a **MatPeek** button to the toolbar. When it is on, it tells you which material slot is under the cursor. Click the mesh to highlight that slot.
 
-![Static Mesh editor toolbar with the MatPeek toggle button](images/mesh-editor-toolbar-button.png)
-
 ## Use it
 
 1. Open a Static Mesh or Skeletal Mesh asset.
@@ -20,8 +18,6 @@ In the **Static Mesh** and **Skeletal Mesh** asset editors, MatPeek adds a **Mat
 5. Click **MatPeek** in the toolbar again to turn it off. The highlight is cleared.
 
 ![Tooltip next to the cursor with Element, slot name, material and path](images/mesh-editor-tooltip.png)
-
-![A material slot highlighted in the Static Mesh editor after a click](images/mesh-editor-highlight.png)
 
 Good to know:
 
@@ -39,8 +35,6 @@ Here the slot is found on the mesh's **collision**. So it depends on how the col
 - **A mesh using *Use Simple Collision As Complex*** has no per-triangle collision. The tooltip shows **Material slot not available** — *This mesh has no per-face collision.*
 
 To pick slots on such a mesh, change its **Collision Complexity** in the Details panel while you inspect it. Set it to *Project Default* or *Use Complex Collision As Simple*.
-
-![Tooltip saying Material slot not available, This mesh has no per-face collision](images/mesh-editor-no-face-collision.png)
 
 ## Skeletal Mesh editor
 

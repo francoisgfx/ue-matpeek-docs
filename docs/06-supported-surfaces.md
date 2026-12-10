@@ -22,10 +22,6 @@ nav_order: 7
 
 ![Hovering a skeletal mesh character, the panel shows the slot of the hovered body part](images/surfaces-skeletal-mesh.png)
 
-![Hovering a painted foliage instance, the panel shows the leaf material with Method Auto (CPU Raycast)](images/surfaces-foliage.png)
-
-![Hovering a landscape, the Note line says the painted layer is not identified](images/surfaces-landscape.png)
-
 ## Decals
 
 A decal has no geometry of its own. The engine projects its material onto every surface inside the decal's box. So MatPeek does not pick a decal as a surface. It finds the surface under the cursor first. Then it lists every decal whose box contains that spot, in the **Decals** section.

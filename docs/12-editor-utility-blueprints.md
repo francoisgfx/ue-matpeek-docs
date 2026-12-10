@@ -18,8 +18,6 @@ You can make the same menu entries without Python, with an **Editor Utility Blue
    3. Do your action. For example **Get Sampling Mode > Enum to String > Print String** prints `CPU Raycast`.
 5. To go through a list, use **For Each Loop** on **Material Chain**, **Textures** or **Decals**. On each element, use **Break MatPeekChainEntry**, **Break MatPeekTextureInfo** or **Break MatPeekDecalInfo**.
 
-![Execute graph: Find By Class MatPeekMenuContext, Get Sampling Mode, Enum to String, Print String](images/eub-execute-graph.png)
-
 To grey out or hide the entry, override **Can Execute** or **Is Visible** the same way and return a boolean.
 
 ## Register the entry
@@ -35,7 +33,5 @@ To grey out or hide the entry, override **Can Execute** or **Is Visible** the sa
 4. In **Class Defaults**, tick **Run on Start-up**. The editor then calls *Run* at every start-up, once it has found all the assets.
 
 To register it right away, without restarting, right-click the asset in the Content Browser > **Run Editor Utility Blueprint**.
-
-![Run event calling Init Entry with MatPeek.AssetEntry and then Register Menu Entry](images/eub-run-graph.png)
 
 Next: [Known limitations](13-known-limitations.md).
