@@ -6,7 +6,7 @@ permalink: /
 
 # MatPeek
 
-MatPeek tells you which material is under the cursor in Unreal Engine. Hover any surface in the level viewport. MatPeek shows its material, the material slot, the parent materials and the textures. It also lists the decals projected on that spot.
+MatPeek tells you which material is under the cursor in Unreal Engine. Hover any surface in the level viewport. MatPeek shows its mesh, blueprint, material, the material slot, the parent materials and the textures. It also lists the decals projected on that spot.
 
 ![Level viewport with the MatPeek panel showing the material under the cursor](docs/images/home-level-viewport.png)
 
@@ -17,6 +17,7 @@ MatPeek tells you which material is under the cursor in Unreal Engine. Hover any
 - **"Where does this texture come from?"** Each texture says whether it is set on this material or comes from a parent.
 - **"Which decal is on this floor?"** Hover the floor. The decals on that spot are listed.
 - **"Which slot is this part of the mesh?"** In the Static Mesh and Skeletal Mesh editors, hover the mesh to see the slot. Click to highlight it.
+- **"Which textures are part of this object?"** It gives all textures under your mouse.
 
 ## Features
 

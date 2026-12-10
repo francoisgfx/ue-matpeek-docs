@@ -51,7 +51,6 @@ footer_content: >-
 
 # Files that are part of the repository but not of the site
 exclude:
-  - SCREENSHOTS.md
   - vendor/
   - .bundle/
   - .jekyll-cache/
