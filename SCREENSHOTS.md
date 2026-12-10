@@ -1,10 +1,10 @@
 # Screenshots to capture
 
-24 screenshots are referenced by the documentation. Each page uses
-`{% include screenshot.html file="..." %}`; the image appears on the site as
-soon as the file exists in `assets/images/screenshots/` under that exact name.
-Until then nothing is drawn, so the site can be published before they are all
-taken.
+24 screenshots are referenced by the documentation. Save each one in
+`docs/images/` under the exact name below: the pages already point to it
+(`![...](images/name.png)` in `docs/`, `docs/images/name.png` in `README.md`).
+A missing file shows as a broken image, so take them all before the site goes
+public.
 
 ## General guidelines
 
@@ -34,16 +34,16 @@ taken.
 | 5 | `quickstart-mesh-editor.png` | Quick start | Static Mesh editor, MatPeek button pressed, tooltip next to the cursor. | Any multi-material static mesh. |
 | 6 | `panel-overview.png` | The MatPeek panel | The whole panel, every section filled: mesh, parent Blueprint, material hierarchy, a decal, textures (Override and Inherited), status. Panel only, tall crop. | Blueprint actor with a mesh under a decal (decal area), World Trace or Auto so the decal is listed. |
 | 7 | `panel-material-hierarchy.png` | The MatPeek panel | Material Hierarchy section only: Hit with `Element N (Slot)`, one or more Parent, Master. | Mesh using MI → MI → M chain. |
-| 8 | `panel-status-note.png` | The MatPeek panel | Status section with the Note line visible, e.g. CPU Raycast on a static mesh: Method `Component Trace (static mesh)` and its note. | StaticMesh, Mode = CPU Raycast. |
-| 9 | `shortcuts-editor-preferences.png` | Locking and shortcuts | Editor Preferences → Keyboard Shortcuts filtered on "MatPeek": Sync Material (Ctrl/Cmd+Shift+M) and Toggle Lock. | Any project. |
+| 8 | `panel-status-note.png` | The MatPeek panel | Status section with the Note line visible, e.g. CPU Raycast on a static mesh: Method `Component Trace (static mesh)` and its note. | StaticMesh, Sampling mode = CPU Raycast. |
+| 9 | `shortcuts-editor-preferences.png` | Keyboard shortcuts | Editor Preferences → Keyboard Shortcuts filtered on "MatPeek": Sync Material (Ctrl/Cmd+Shift+M) and Toggle Lock. | Any project. |
 | 10 | `menu-material-entry.png` | Right-click actions | Right-click menu on the hit material: Open, Find in Content Browser, Copy Asset Path, Collection ▸, Sequencer ▸. | Locked pick on a StaticMesh, with a Level Sequence open so Sequencer is enabled. |
 | 11 | `menu-collection-submenu.png` | Right-click actions | Collection submenu open: New Collection..., a few collections, one with `✓` greyed out. | Create two collections first, add the asset to one. |
 | 12 | `menu-sequencer-track.png` | Right-click actions | Sequencer panel with the component binding and the `Material Element N` track added by MatPeek (optionally the Switch Material track too). | Level Sequence open, track added from the menu. |
-| 13 | `sampling-mode-dropdown.png` | Sampling modes | The Mode drop-down open with the five modes. | Any pick. Panel crop. |
-| 14 | `surfaces-skeletal-mesh.png` | Supported surfaces | Cursor on a body part of a character; panel shows the slot of that part. | SkeletalMesh area (mannequin), Auto. |
-| 15 | `surfaces-foliage.png` | Supported surfaces | Cursor on a painted foliage instance; Method `Auto (CPU Raycast)`. | Foliage area, Auto. |
-| 16 | `surfaces-landscape.png` | Supported surfaces | Cursor on the landscape; Note line about the painted layer. | Landscape area, Auto. |
-| 17 | `decals-section.png` | Decals | Viewport with the cursor inside a decal, and the Decals section listing it. | Decals area, Auto. |
+| 13 | `sampling-mode-dropdown.png` | Sampling modes | The Sampling mode drop-down open with the five modes. | Any pick. Panel crop. |
+| 14 | `surfaces-skeletal-mesh.png` | Supported surfaces and decals | Cursor on a body part of a character; panel shows the slot of that part. | SkeletalMesh area (mannequin), Auto. |
+| 15 | `surfaces-foliage.png` | Supported surfaces and decals | Cursor on a painted foliage instance; Method `Auto (CPU Raycast)`. | Foliage area, Auto. |
+| 16 | `surfaces-landscape.png` | Supported surfaces and decals | Cursor on the landscape; Note line about the painted layer. | Landscape area, Auto. |
+| 17 | `decals-section.png` | Supported surfaces and decals | Viewport with the cursor inside a decal, and the Decals section listing it. | Decals area, Auto. |
 | 18 | `mesh-editor-toolbar-button.png` | Mesh editors | Static Mesh editor toolbar crop, MatPeek button visible (pressed). | Any static mesh. |
 | 19 | `mesh-editor-tooltip.png` | Mesh editors | Close crop of the tooltip next to the cursor: `Element N (Slot)`, `Material: ...`, path. | Multi-material static or skeletal mesh. |
 | 20 | `mesh-editor-highlight.png` | Mesh editors | A slot highlighted (orange fill) after a click in the Static Mesh editor. | Multi-material static mesh. |

@@ -1,22 +1,16 @@
 ---
 title: Python examples
-parent: Customizing with Python
-nav_order: 1
-permalink: /docs/scripting/python-examples/
+nav_order: 11
 ---
 
 # Python examples
-{: .no_toc }
 
-Copy, adapt, ship to your team.
-{: .fs-6 .fw-300 }
+These examples use only MatPeek's payload and the engine's standard Python API. They assume the [setup from the overview](09-customizing-with-python.md#before-you-start):
 
-1. TOC
-{:toc}
+- the Python Editor Script Plugin is enabled;
+- the code lives in the project's `Content/Python/` folder.
 
----
-
-All examples use only MatPeek's payload and the engine's standard Python API. They assume the [setup from the overview]({{ '/docs/scripting/' | relative_url }}#before-you-start): the Python Editor Script Plugin is enabled, and the code lives in the project's `Content/Python/` folder.
+The first example, [Print the whole payload](#print-the-whole-payload), also ships with the plugin as `Examples/Python/MatPeek_Menu_Example.py`. See [Ready-made example](09-customizing-with-python.md#ready-made-example).
 
 ## Project layout
 
@@ -70,9 +64,70 @@ def add_entry(entry, menu, name, label, tooltip=""):
     entry.register_menu_entry()
 ```
 
+## Print the whole payload
+
+Start here. This entry prints every field MatPeek passes to a menu, in the Output Log. It is a quick tour of everything a script can read. Right-click a few different entries in the panel to see how the values change. Each field is described in the [Payload reference](11-payload-reference.md).
+
+```python
+@unreal.uclass()
+class PrintMatPeekPayload(unreal.ToolMenuEntryScript):
+
+    @unreal.ufunction(override=True)
+    def execute(self, context):
+        p = get_payload(context)
+        if p is None:
+            unreal.log_warning("No MatPeek payload in this menu")
+            return
+
+        # The entry that was right-clicked
+        unreal.log("entry_kind: {}".format(p.entry_kind))
+        unreal.log("asset: {}  path: {}  is_asset: {}".format(p.asset, p.asset_path, p.is_asset))
+        unreal.log("decal: {}".format(p.decal))
+
+        # Status lines of the panel
+        unreal.log("has_result: {}  is_locked: {}".format(p.has_result, p.is_locked))
+        unreal.log("sampling_mode: {}  sampling_method: {}".format(p.sampling_mode, p.sampling_method))
+        unreal.log("status_note: {}".format(p.status_note))
+
+        # Mesh entry and parent Blueprint
+        unreal.log("actor: {}  actor_label: {}".format(p.actor, p.actor_label))
+        unreal.log("component: {}  component_name: {}  component_type_name: {}".format(
+            p.component, p.component_name, p.component_type_name))
+        unreal.log("mesh_asset: {}  path: {}".format(p.mesh_asset, p.mesh_asset_path))
+        unreal.log("parent_blueprint: {}  path: {}  class: {}".format(
+            p.parent_blueprint, p.parent_blueprint_path, p.parent_blueprint_class_name))
+
+        # Slot and hit point
+        unreal.log("slot_index: {}  slot_name: {}".format(p.slot_index, p.slot_name))
+        unreal.log("has_hit_location: {}  hit_location: {}".format(p.has_hit_location, p.hit_location))
+
+        # Material Hierarchy (on a decal entry: the decal material's own chain)
+        unreal.log("clicked_chain_index: {}".format(p.clicked_chain_index))
+        for e in p.material_chain:
+            unreal.log("material_chain: {} | {} | {} | is_asset={} is_dynamic_instance={} | {}".format(
+                e.material.get_name(), e.role, e.type_label, e.is_asset, e.is_dynamic_instance, e.path))
+
+        # Textures (on a decal entry: the decal material's own textures)
+        for t in p.textures:
+            unreal.log("texture: {} = {} | overridden={} | {}".format(
+                t.parameter_name, t.texture, t.overridden, t.texture_path))
+
+        # Decals at the hovered point
+        for d in p.decals:
+            unreal.log("decal: {} | {} | owner={} | {}".format(
+                d.decal, d.material.get_name(), d.owner_label, d.material_path))
+```
+
+```python
+# in register()
+add_entry(PrintMatPeekPayload(), "MatPeek.AssetEntry",
+          "PrintMatPeekPayload", "Print MatPeek payload",
+          "Print what MatPeek passes to this menu in the Output Log")
+```
+
 ## Select the hovered actor
 
-Selects the hovered actor in the level, so you can see it in the Outliner and the Details panel. Shown on every entry kind.
+Selects the hovered actor in the level. You then see it in the Outliner and the Details panel. Shown on every entry kind.
 
 ```python
 @unreal.uclass()
@@ -103,7 +158,7 @@ add_entry(SelectHoveredActor(), "MatPeek.AssetEntry",
 
 ## Select every actor using a material
 
-Right-click any material of the hierarchy: selects every actor in the level that has this material on one of its meshes, directly or through an instance made from it. Right-clicking the master material therefore finds every surface built on it.
+Right-click any material of the hierarchy. This selects every actor in the level that uses this material, directly or through an instance made from it. So right-clicking the master material finds every surface built on it.
 
 ```python
 def material_chain_of(material):
@@ -149,7 +204,7 @@ add_entry(SelectActorsUsingMaterial(), "MatPeek.MaterialEntry",
 
 ## Create a material instance
 
-Right-click a material: creates a new Material Instance whose parent is that material, next to it in the Content Browser, and shows it there. Greyed out on dynamic material instances, which are not assets.
+Right-click a material. This creates a new Material Instance of it, in the same folder, and shows it in the Content Browser. Greyed out on dynamic material instances, which are not assets.
 
 ```python
 @unreal.uclass()
@@ -202,7 +257,7 @@ entry.register_menu_entry()
 
 ## Check a texture
 
-Right-click a texture: prints its size, compression, sRGB setting and texture group, and warns when it is larger than your budget. Hidden on other entry kinds because it is registered on the texture menu only.
+Right-click a texture. This prints its size, compression, sRGB setting and texture group. It warns when the texture is larger than your budget. It only appears on texture entries, because it is registered on the texture menu only.
 
 ```python
 MAX_TEXTURE_SIZE = 2048   # your studio's budget
@@ -240,7 +295,7 @@ add_entry(CheckTexture(), "MatPeek.TextureEntry",
 
 ## Export a pick report
 
-Writes everything the panel shows to a JSON file in `Saved/MatPeek/` of the project, and prints its path. Useful to attach to a bug report or to feed another tool.
+Writes everything the panel shows to a JSON file in `Saved/MatPeek/` of the project, and prints its path. Attach it to a bug report, or feed it to another tool.
 
 ```python
 import json
@@ -307,73 +362,11 @@ add_entry(ExportPickReport(), "MatPeek.AssetEntry",
           "Write what the panel shows to Saved/MatPeek")
 ```
 
-{: .tip }
-On a **decal** entry, `material_chain` and `textures` describe the decal's material, not the surface's. Check `p.entry_kind == unreal.MatPeekMenuEntryKind.DECAL` if your report must tell them apart.
-
-## Print the whole payload
-
-A debugging entry that prints every field to the Output Log. Use it to see what your script will receive in a given situation.
-
-```python
-@unreal.uclass()
-class PrintMatPeekPayload(unreal.ToolMenuEntryScript):
-
-    @unreal.ufunction(override=True)
-    def execute(self, context):
-        p = get_payload(context)
-        if p is None:
-            unreal.log_warning("No MatPeek payload in this menu")
-            return
-
-        # The entry that was right-clicked
-        unreal.log("entry_kind: {}".format(p.entry_kind))
-        unreal.log("asset: {}  path: {}  is_asset: {}".format(p.asset, p.asset_path, p.is_asset))
-        unreal.log("decal: {}".format(p.decal))
-
-        # Status lines of the panel
-        unreal.log("has_result: {}  is_locked: {}".format(p.has_result, p.is_locked))
-        unreal.log("sampling_mode: {}  sampling_method: {}".format(p.sampling_mode, p.sampling_method))
-        unreal.log("status_note: {}".format(p.status_note))
-
-        # Mesh entry and parent Blueprint
-        unreal.log("actor: {}  actor_label: {}".format(p.actor, p.actor_label))
-        unreal.log("component: {}  component_name: {}  component_type_name: {}".format(
-            p.component, p.component_name, p.component_type_name))
-        unreal.log("mesh_asset: {}  path: {}".format(p.mesh_asset, p.mesh_asset_path))
-        unreal.log("parent_blueprint: {}  path: {}  class: {}".format(
-            p.parent_blueprint, p.parent_blueprint_path, p.parent_blueprint_class_name))
-
-        # Slot and hit point
-        unreal.log("slot_index: {}  slot_name: {}".format(p.slot_index, p.slot_name))
-        unreal.log("has_hit_location: {}  hit_location: {}".format(p.has_hit_location, p.hit_location))
-
-        # Material Hierarchy (on a decal entry: the decal material's own chain)
-        unreal.log("clicked_chain_index: {}".format(p.clicked_chain_index))
-        for e in p.material_chain:
-            unreal.log("material_chain: {} | {} | {} | is_asset={} is_dynamic_instance={} | {}".format(
-                e.material.get_name(), e.role, e.type_label, e.is_asset, e.is_dynamic_instance, e.path))
-
-        # Textures (on a decal entry: the decal material's own textures)
-        for t in p.textures:
-            unreal.log("texture: {} = {} | overridden={} | {}".format(
-                t.parameter_name, t.texture, t.overridden, t.texture_path))
-
-        # Decals at the hovered point
-        for d in p.decals:
-            unreal.log("decal: {} | {} | owner={} | {}".format(
-                d.decal, d.material.get_name(), d.owner_label, d.material_path))
-```
-
-```python
-# in register()
-add_entry(PrintMatPeekPayload(), "MatPeek.AssetEntry",
-          "PrintMatPeekPayload", "Print MatPeek payload",
-          "Print what MatPeek passes to this menu in the Output Log")
-```
+> **Tip:** On a **decal** entry, `material_chain` and `textures` describe the decal's material, not the surface's. To tell them apart, check `p.entry_kind == unreal.MatPeekMenuEntryKind.DECAL`.
 
 ## Complete file
 
-`matpeek_tools.py` with the helpers and the `register()` function. Paste the classes of the examples you want above `register()`, and keep only their lines in it.
+`matpeek_tools.py` with the helpers and the `register()` function. Paste the classes of the examples you want above `register()`. In `register()`, keep only the lines of those examples.
 
 ```python
 # Content/Python/matpeek_tools.py
@@ -406,6 +399,8 @@ def register():
     menus = unreal.ToolMenus.get()
     menus.unregister_owner_by_name(OWNER)   # drop the previous version
 
+    add_entry(PrintMatPeekPayload(), "MatPeek.AssetEntry",
+              "PrintMatPeekPayload", "Print MatPeek payload")
     add_entry(SelectHoveredActor(), "MatPeek.AssetEntry",
               "SelectHoveredActor", "Select hovered actor")
     add_entry(SelectActorsUsingMaterial(), "MatPeek.MaterialEntry",
@@ -422,3 +417,5 @@ def register():
         "CopyAssetPath", unreal.ToolMenuInsertType.AFTER)
     entry.register_menu_entry()
 ```
+
+Next: [Payload reference](11-payload-reference.md).

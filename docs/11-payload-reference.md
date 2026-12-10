@@ -1,17 +1,9 @@
 ---
 title: Payload reference
-parent: Customizing with Python
-nav_order: 2
-permalink: /docs/scripting/payload-reference/
+nav_order: 12
 ---
 
 # Payload reference
-{: .no_toc }
-
-1. TOC
-{:toc}
-
----
 
 Every right-click menu of the panel carries one **`MatPeekMenuContext`** object. Get it in `execute`, `can_execute` or `is_visible` with:
 
@@ -19,16 +11,17 @@ Every right-click menu of the panel carries one **`MatPeekMenuContext`** object.
 p = context.find_by_class(unreal.MatPeekMenuContext)
 ```
 
-It holds what the panel shows at the moment of the right-click. It is read-only: changing a field changes nothing in the panel.
+It holds what the panel shows at the moment of the right-click. It is read-only. Changing a field changes nothing in the panel.
 
-Python names are in *snake_case*; Blueprint nodes use the C++ names in brackets (for example **Get Sampling Mode**).
+Python names are in *snake_case*. In Blueprints, the same fields are read with **Get** nodes. For example, **Get Sampling Mode** reads `sampling_mode`.
 
-{: .important }
-The names on this page (menus, sections, entries, classes, fields, enum values) are a stable contract: they will not be renamed. New fields and new enum values may be **added** in later versions, so do not rely on the number of fields or values.
+> **Important:** The names on this page will not be renamed: menus, sections, entries, classes, fields and enum values. Later versions may **add** new fields and enum values. So do not rely on how many there are.
 
 ## Level objects are weak references
 
-`actor`, `component`, `decal`, and the `decal` of each `decals` item point to objects of the level. The menu does not keep them alive: if the object is deleted while the menu is open, they read as `None`. Always test them before use. Assets (`asset`, `mesh_asset`, `parent_blueprint`, materials, textures) are kept alive while the menu is open.
+`actor`, `component`, `decal`, and the `decal` of each `decals` item point to objects in the level. The menu does not keep them alive. If the object is deleted while the menu is open, they read as `None`. Always test them before use.
+
+Assets are kept alive while the menu is open: `asset`, `mesh_asset`, `parent_blueprint`, materials and textures.
 
 ## MatPeekMenuContext
 
@@ -39,7 +32,7 @@ The names on this page (menus, sections, entries, classes, fields, enum values) 
 | Python | Type | Meaning |
 |---|---|---|
 | `entry_kind` | `MatPeekMenuEntryKind` | The kind of entry that was right-clicked. |
-| `asset` | `Object` | Its object: the mesh, the Blueprint, the material, the texture, or for a decal entry the decal's material. |
+| `asset` | `Object` | Its object: the mesh, the Blueprint, the material or the texture. On a decal entry: the decal's material. |
 | `asset_path` | `str` | Full path of `asset`. |
 | `is_asset` | `bool` | `False` for an object that is not a saved asset (a dynamic material instance). |
 | `decal` | `DecalComponent` (weak) | The decal of a Decal entry; `None` for the other kinds. |
@@ -52,7 +45,7 @@ The names on this page (menus, sections, entries, classes, fields, enum values) 
 | `is_locked` | `bool` | The result is locked. |
 | `sampling_method` | `str` | The *Method* line, for example `Auto (Hit Proxy)`. |
 | `status_note` | `str` | The *Note* line; empty when it is hidden. |
-| `sampling_mode` | `MatPeekSamplingMode` | The *Mode* drop-down. |
+| `sampling_mode` | `MatPeekSamplingMode` | The *Sampling mode* drop-down. |
 
 ### Mesh and Blueprint
 
@@ -62,7 +55,7 @@ The names on this page (menus, sections, entries, classes, fields, enum values) 
 | `actor_label` | `str` | The *Actor* line (the Outliner label). |
 | `component` | `PrimitiveComponent` (weak) | The hovered component. |
 | `component_name` | `str` | The *Component* line. |
-| `component_type_name` | `str` | The readable component type, used as the title when there is no mesh asset, for example `Static Mesh Component`. |
+| `component_type_name` | `str` | The component type in plain words, for example `Static Mesh Component`. Used as the title when there is no mesh asset. |
 | `mesh_asset` | `Object` | The mesh asset; `None` for a Geometry Cache and other components without a mesh asset. |
 | `mesh_asset_path` | `str` | Full path of the mesh. |
 | `parent_blueprint` | `Object` | The Blueprint that made the actor's class; `None` for a plain actor. |
@@ -75,7 +68,7 @@ The names on this page (menus, sections, entries, classes, fields, enum values) 
 |---|---|---|
 | `slot_index` | `int` | The material slot (*Element N*) of the hit material; `-1` when unknown. |
 | `slot_name` | `Name` | The slot name. |
-| `has_hit_location` | `bool` | MatPeek knows the 3D point under the cursor (not on skeletal meshes, Geometry Caches, BSP, or in Hit Proxy mode). |
+| `has_hit_location` | `bool` | MatPeek knows the 3D point under the cursor. Never on skeletal meshes, Geometry Caches and BSP, nor in Hit Proxy mode. |
 | `hit_location` | `Vector` | That point in world space; zero when unknown. |
 
 ### Lists
@@ -83,7 +76,7 @@ The names on this page (menus, sections, entries, classes, fields, enum values) 
 | Python | Type | Meaning |
 |---|---|---|
 | `material_chain` | list of `MatPeekChainEntry` | The Material Hierarchy, hit material first. On a Decal entry: the decal material's own hierarchy. |
-| `clicked_chain_index` | `int` | Position of the right-clicked material in `material_chain` (`0` = first). `0` on a Decal entry; `-1` on Mesh, Blueprint and Texture entries. |
+| `clicked_chain_index` | `int` | Position of the right-clicked material in `material_chain` (`0` = first). `0` on a Decal entry. `-1` on Mesh, Blueprint and Texture entries. |
 | `textures` | list of `MatPeekTextureInfo` | The Textures section, same order. On a Decal entry: the decal material's own texture parameters. |
 | `decals` | list of `MatPeekDecalInfo` | The Decals section, same order; empty when there is no decal at the point. |
 
@@ -156,4 +149,6 @@ if p.sampling_mode == unreal.MatPeekSamplingMode.CPU_RAYCAST:
 | `Collection` | `MatPeek.AssetEntry` | `CollectionSeparator`, `Collection` (submenu, greyed out on non-assets) |
 | `Sequencer` | `MatPeek.MaterialEntry` | `SequencerSeparator`, `Sequencer` (submenu, greyed out when no Sequencer is open or the slot is not valid) |
 
-An entry with no object (the mesh entry of a Geometry Cache, a texture parameter with no texture) opens no menu. The *Collection* and *Sequencer* submenus cannot be extended from scripts.
+An entry with no object opens no menu. For example, the mesh entry of a Geometry Cache, or a texture parameter with no texture. The *Collection* and *Sequencer* submenus cannot be extended from scripts.
+
+Next: [Editor Utility Blueprints](12-editor-utility-blueprints.md).

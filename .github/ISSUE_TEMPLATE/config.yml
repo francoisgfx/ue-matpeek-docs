@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://francoisgfx.github.io/ue-matpeek-docs/
+    about: Installation, features, Python customization and troubleshooting.

@@ -1,37 +1,42 @@
 ---
 title: Customizing with Python
-nav_order: 5
-has_children: true
-permalink: /docs/scripting/
+nav_order: 10
 ---
 
 # Customizing with Python
-{: .no_toc }
 
 Add your studio's own actions to the right-click menus of the MatPeek panel.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
-
----
 
 ## How it works
 
-The right-click menus of the MatPeek panel are built with the engine's own menu system, **ToolMenus**. Each menu has a fixed name, so a Python script (or an Editor Utility Blueprint) can add entries to it without changing the plugin.
+The right-click menus of the MatPeek panel use the engine's own menu system, **ToolMenus**. Each menu has a fixed name. So a Python script, or an Editor Utility Blueprint, can add entries to it without changing the plugin.
 
-When you right-click an entry of the panel, MatPeek hands the menu a **`MatPeekMenuContext`** object filled with everything the panel shows at that moment: the right-clicked asset, the hovered actor and component, the material slot, the material hierarchy, the textures, the decals and the status lines. Your entry reads it and does whatever your pipeline needs: report, rename, validate, create assets, open a ticket...
+When you right-click an entry of the panel, MatPeek passes a **`MatPeekMenuContext`** object to the menu. It holds everything the panel shows at that moment:
 
-{% include screenshot.html file="scripting-custom-entry.png" alt="Right-click menu of a material entry with a custom TD Actions section added from Python" caption="A TD Actions section added from Python, below MatPeek's own entries." %}
+- the right-clicked asset;
+- the hovered actor and component;
+- the material slot;
+- the material hierarchy, the textures and the decals;
+- the status lines.
+
+Your entry reads it and does what your pipeline needs: report, rename, validate, create assets, open a ticket...
+
+![Right-click menu of a material entry with a custom TD Actions section added from Python](images/scripting-custom-entry.png)
 
 ## Before you start
 
-- Enable the engine's **Python Editor Script Plugin** in your project (**Edit → Plugins**, search *Python*). MatPeek itself has no Python code and does not need it; your script does.
-- Python scripts placed in `Content/Python/` of the project (or of any plugin) can be imported by name. A file named **`init_unreal.py`** there runs automatically when the editor starts.
+- Enable the engine's **Python Editor Script Plugin** in your project (**Edit > Plugins**, search *Python*). MatPeek itself does not need it. Your script does.
+- Python files in `Content/Python/` of the project (or of any plugin) can be imported by name. A file named **`init_unreal.py`** there runs automatically when the editor starts.
+
+## Ready-made example
+
+MatPeek ships with a working example: **`Examples/Python/MatPeek_Menu_Example.py`** in the plugin folder. When installed from Fab, the plugin folder is usually `Engine/Plugins/Marketplace/MatPeek/` in your engine install.
+
+The example adds **Print MatPeek payload** to every right-click menu of the panel. It prints everything MatPeek passes to the menu in the Output Log. To use it, copy it to `Content/Python/init_unreal.py` of your project and restart the editor. MatPeek never runs it by itself.
 
 ## Your first entry
 
-Create `Content/Python/init_unreal.py` in your project with:
+To write your own, create `Content/Python/init_unreal.py` in your project with:
 
 ```python
 # Content/Python/init_unreal.py
@@ -64,7 +69,11 @@ entry.init_entry(
 entry.register_menu_entry()
 ```
 
-Restart the editor (or run the file once from **Tools → Execute Python Script...**), enter the MatPeek mode, hover something, click to lock, and right-click any entry of the panel: **Print asset path** is at the bottom, under **TD Actions**.
+Then:
+
+1. Restart the editor, or run the file once from **Tools > Execute Python Script...**
+2. Enter the MatPeek mode, hover something and click to lock.
+3. Right-click any entry of the panel. **Print asset path** is at the bottom, under **TD Actions**.
 
 The three steps are always the same:
 
@@ -95,8 +104,10 @@ MatPeek's own entries sit in named sections, so you can put yours next to them.
 | `Collection` | `MatPeek.AssetEntry` (all menus) | `CollectionSeparator`, `Collection` |
 | `Sequencer` | `MatPeek.MaterialEntry` | `SequencerSeparator`, `Sequencer` |
 
-- **Your own section** — add it with `extend_menu(...).add_section(name, label)` as above. A new section goes after the existing sections of the menu you add it to. A section added on `MatPeek.AssetEntry` is therefore last in every menu except the material menu, where it sits between *Collection* and *Sequencer*. To be last everywhere, add your section to each child menu instead.
-- **Next to a built-in entry** — use section `"AssetActions"` and set the insert position before registering:
+- **Your own section** — add it with `extend_menu(...).add_section(name, label)`, as above. A new section goes after the existing sections of its menu.
+  - Added on `MatPeek.AssetEntry`, it is last in every menu except the material menu. There it sits between *Collection* and *Sequencer*.
+  - To be last everywhere, add your section to each child menu instead.
+- **Next to a built-in entry** — use section `"AssetActions"`, and set the insert position before registering:
 
   ```python
   entry.init_entry("MyStudioTools", "MatPeek.AssetEntry", "AssetActions",
@@ -108,12 +119,14 @@ MatPeek's own entries sit in named sections, so you can put yours next to them.
 
   The entry then appears right after **Copy Asset Path**.
 
-{: .note }
-The **Collection** and **Sequencer** submenus cannot be extended from scripts in this version. Add your entries next to them instead.
+> **Note:** The **Collection** and **Sequencer** submenus cannot be extended from scripts in this version. Add your entries next to them instead.
 
 ## Grey out or hide an entry
 
-Override `can_execute` (greyed out when it returns `False`) or `is_visible` (hidden when it returns `False`). Both receive the same `context`:
+Override `can_execute` or `is_visible`. Both receive the same `context`.
+
+- `can_execute` returns `False`: the entry is greyed out.
+- `is_visible` returns `False`: the entry is hidden.
 
 ```python
 @unreal.uclass()
@@ -131,7 +144,7 @@ class OnlyOnAssets(unreal.ToolMenuEntryScript):
 
 ## Remove your entries
 
-Everything registered under one owner name is removed in one call, for example while you iterate on a script:
+One call removes everything registered under an owner name. This is handy while you work on a script:
 
 ```python
 unreal.ToolMenus.get().unregister_owner_by_name("MyStudioTools")
@@ -141,6 +154,6 @@ Run your script again to register the new version.
 
 ## Next
 
-- [Python examples]({{ '/docs/scripting/python-examples/' | relative_url }}) — ready-to-use entries: select the actor, export a report, create a material instance, inspect textures.
-- [Payload reference]({{ '/docs/scripting/payload-reference/' | relative_url }}) — every field of `MatPeekMenuContext`.
-- [Editor Utility Blueprints]({{ '/docs/scripting/editor-utility-blueprints/' | relative_url }}) — the same without Python.
+- [Python examples](10-python-examples.md) — ready-to-use entries: print the whole payload, select the actor, export a report, create a material instance, inspect textures.
+- [Payload reference](11-payload-reference.md) — every field of `MatPeekMenuContext`.
+- [Editor Utility Blueprints](12-editor-utility-blueprints.md) — the same without Python.

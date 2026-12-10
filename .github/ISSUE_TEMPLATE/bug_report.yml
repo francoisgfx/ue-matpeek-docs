@@ -1,0 +1,63 @@
+name: Bug report
+description: Something in MatPeek does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Do not post order details, personal information, or confidential project images.
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Unreal Engine version
+      options: ["5.6", "5.7", "5.8"]
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, macOS]
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: MatPeek version
+      description: Shown in Edit > Plugins.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Level viewport, Static Mesh editor, Skeletal Mesh editor, Python or Blueprint menu entry]
+    validations:
+      required: true
+  - type: input
+    id: surface
+    attributes:
+      label: What you hovered
+      description: Mesh type (Static Mesh, Nanite, Skeletal Mesh, foliage, landscape, ...), and the Sampling mode, Method and Note lines of the panel.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Enter the MatPeek mode\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Output Log
+      description: Lines mentioning MatPeek, the Python error, or the crash callstack.
+      render: text
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or video
