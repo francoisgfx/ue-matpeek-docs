@@ -1,6 +1,7 @@
 ---
 title: Sampling modes
 nav_order: 6
+description: "How MatPeek finds the surface under the cursor: Auto, World Trace, Component Trace, Hit Proxy and CPU Raycast."
 ---
 
 # Sampling modes

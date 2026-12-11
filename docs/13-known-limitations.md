@@ -1,6 +1,7 @@
 ---
 title: Known limitations
 nav_order: 14
+description: "What MatPeek cannot do yet, and how to work around it."
 ---
 
 # Known limitations

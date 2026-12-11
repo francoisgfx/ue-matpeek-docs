@@ -2,6 +2,7 @@
 title: Home
 nav_order: 1
 permalink: /
+description: "MatPeek is an Unreal Engine 5 editor plugin. Hover any surface to see its material, slot, parent materials, textures and decals."
 ---
 
 # MatPeek

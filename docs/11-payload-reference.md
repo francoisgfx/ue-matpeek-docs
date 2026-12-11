@@ -1,6 +1,7 @@
 ---
 title: Payload reference
 nav_order: 12
+description: "Every field of MatPeekMenuContext, the object your Python or Blueprint menu actions receive."
 ---
 
 # Payload reference

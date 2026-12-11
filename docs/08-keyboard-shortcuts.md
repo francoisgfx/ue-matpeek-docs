@@ -1,6 +1,7 @@
 ---
 title: Keyboard shortcuts
 nav_order: 9
+description: "MatPeek keyboard shortcuts in the level viewport, and how to change them."
 ---
 
 # Keyboard shortcuts

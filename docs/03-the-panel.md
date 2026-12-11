@@ -1,6 +1,7 @@
 ---
 title: The MatPeek panel
 nav_order: 4
+description: "What each part of the MatPeek panel shows: mesh, Blueprint, material hierarchy, decals, textures and status."
 ---
 
 # The MatPeek panel

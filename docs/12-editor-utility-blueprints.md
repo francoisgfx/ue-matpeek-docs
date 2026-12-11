@@ -1,6 +1,7 @@
 ---
 title: Editor Utility Blueprints
 nav_order: 13
+description: "Add MatPeek right-click actions without code, with an Editor Utility Blueprint."
 ---
 
 # Editor Utility Blueprints

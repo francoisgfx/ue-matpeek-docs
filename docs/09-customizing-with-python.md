@@ -1,6 +1,7 @@
 ---
 title: Customizing with Python
 nav_order: 10
+description: "Add your studio's own right-click actions to the MatPeek panel with Python and ToolMenus."
 ---
 
 # Customizing with Python

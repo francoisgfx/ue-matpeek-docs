@@ -1,6 +1,7 @@
 ---
 title: Supported surfaces and decals
 nav_order: 7
+description: "Which surfaces MatPeek reads: Static Meshes, Nanite, Skeletal Meshes, instances, foliage, landscapes, BSP, Geometry Caches and decals."
 ---
 
 # Supported surfaces and decals

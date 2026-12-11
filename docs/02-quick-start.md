@@ -1,6 +1,7 @@
 ---
 title: Quick start
 nav_order: 3
+description: "Start using MatPeek in a minute: pick the mode, hover a surface, click to lock the result."
 ---
 
 # Quick start

@@ -1,6 +1,7 @@
 ---
 title: Right-click actions
 nav_order: 5
+description: "Open an asset, find it in the Content Browser, copy its path, add it to a collection or make a Sequencer material track."
 ---
 
 # Right-click actions

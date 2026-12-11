@@ -1,6 +1,7 @@
 ---
 title: Python examples
 nav_order: 11
+description: "Ready-to-use Python examples for MatPeek right-click menus in Unreal Engine."
 ---
 
 # Python examples

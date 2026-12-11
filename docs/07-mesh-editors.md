@@ -1,6 +1,7 @@
 ---
 title: Mesh editors
 nav_order: 8
+description: "See and highlight the material slot under the cursor in the Unreal Static Mesh and Skeletal Mesh editors."
 ---
 
 # Static Mesh and Skeletal Mesh editors

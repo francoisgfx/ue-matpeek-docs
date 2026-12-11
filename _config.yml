@@ -1,7 +1,7 @@
 # GitHub Pages site for the MatPeek user documentation.
 # Built by GitHub on every push to main, with the Just the Docs theme.
 # https://just-the-docs.com/docs/configuration/
-title: MatPeek
+title: MatPeek – Material Picker for Unreal Engine
 description: Identify the material under the cursor in Unreal Engine, with its slot, parent materials, textures and decals.
 lang: en-US
 url: https://francoisgfx.github.io
@@ -14,6 +14,7 @@ plugins:
   - jekyll-remote-theme
   - jekyll-relative-links
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 # Links between pages are plain .md links (docs/01-installation.md), so they
 # also work when the files are read on GitHub.
@@ -25,6 +26,14 @@ relative_links:
 logo: /assets/images/matpeek-icon.png
 favicon_ico: /assets/images/matpeek-icon.png
 color_scheme: matpeek
+
+# Preview picture for search results and shared links (Discord, Slack, X).
+# jekyll-seo-tag adds the base URL.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /docs/images/home-level-viewport.png
 
 # Navigation and search
 search_enabled: true

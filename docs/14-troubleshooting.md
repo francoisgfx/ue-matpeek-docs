@@ -1,6 +1,7 @@
 ---
 title: Troubleshooting and FAQ
 nav_order: 15
+description: "Fixes for common MatPeek problems, and answers to frequent questions."
 ---
 
 # Troubleshooting and FAQ
