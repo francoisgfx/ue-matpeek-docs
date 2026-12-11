@@ -1,6 +1,7 @@
 ---
 title: Support
 nav_order: 16
+description: "Get help with MatPeek for Unreal Engine 5: report a bug, ask a question or request a feature on GitHub Issues."
 ---
 
 # Support

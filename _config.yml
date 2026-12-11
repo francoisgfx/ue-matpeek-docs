@@ -2,7 +2,8 @@
 # Built by GitHub on every push to main, with the Just the Docs theme.
 # https://just-the-docs.com/docs/configuration/
 title: MatPeek – Material Picker for Unreal Engine
-description: Identify the material under the cursor in Unreal Engine, with its slot, parent materials, textures and decals.
+description: "MatPeek is an Unreal Engine 5 editor plugin for 5.6, 5.7 and 5.8. Hover any surface to see its material, slot, parent materials, textures and decals."
+author: François Tarlier
 lang: en-US
 url: https://francoisgfx.github.io
 baseurl: /ue-matpeek-docs
@@ -34,6 +35,10 @@ defaults:
       path: ""
     values:
       image: /docs/images/home-level-viewport.png
+
+# Google Search Console ownership check (jekyll-seo-tag writes the meta tag)
+webmaster_verifications:
+  google: cg8zqwf2xQsEQJrzDpVAyibM4riv5xxT2RJSXJ4GRfQ
 
 # Navigation and search
 search_enabled: true

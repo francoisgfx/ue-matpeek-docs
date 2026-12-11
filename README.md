@@ -7,7 +7,7 @@ description: "MatPeek is an Unreal Engine 5 editor plugin. Hover any surface to 
 
 # MatPeek
 
-MatPeek tells you which material is under the cursor in Unreal Engine. Hover any surface in the level viewport. MatPeek shows its mesh, blueprint, material, the material slot, the parent materials and the textures. It also lists the decals projected on that spot.
+MatPeek is an Unreal Engine 5 editor plugin, for 5.6, 5.7 and 5.8. It tells you which material is under the cursor. Hover any surface in the level viewport. MatPeek shows its mesh, Blueprint, material, the material slot, the parent materials and the textures. It also lists the decals projected on that spot.
 
 ![Level viewport with the MatPeek panel showing the material under the cursor](docs/images/home-level-viewport.png)
 
